@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大學生跨領域與本科系職涯評估指南</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Noto Sans TC 與 Inter 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        appbg: '#DCEEFB',
+                        ink: '#0F2942',
+                        brand: {
+                            50: '#EEF6FC',
+                            100: '#D8ECFA',
+                            500: '#3B82B6',
+                            600: '#256396',
+                            700: '#1D4E78',
+                        },
+                        mint: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            500: '#10B981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #DCEEFB;
+            color: #0F2942;
+        }
+        /* 平滑視圖切換動畫 */
+        .view-panel {
+            display: none;
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        .view-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 自訂滑桿樣式 */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #E2E8F0;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #256396;
+            cursor: pointer;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 1px 4px rgba(15, 41, 66, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        /* 隱藏捲軸但維持可滑動 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- 頂部 Web App 導覽列 -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                <!-- Logo 與名稱 -->
+                <button type="button" onclick="switchView('overview')" class="flex items-center gap-2.5 text-left group shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-700 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-bold text-ink text-sm sm:text-base leading-tight">職涯評估指南</div>
+                        <div class="text-[11px] text-slate-500 hidden sm:block">跨領域 vs. 本科系探索平台</div>
+                    </div>
+                </button>
+
+                <!-- 桌面版分頁切換導覽 -->
+                <nav class="hidden md:flex items-center bg-sky-100/80 p-1 rounded-xl gap-1" aria-label="主要功能選單">
+                    <button type="button" data-nav="overview" onclick="switchView('overview')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                        總覽探索
+                    </button>
+                    <button type="button" data-nav="compare" onclick="switchView('compare')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                        比較工具
+                    </button>
+                    <button type="button" data-nav="finance" onclick="switchView('finance')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        財務試算
+                    </button>
+                    <button type="button" data-nav="checklist" onclick="switchView('checklist')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        行動清單
+                    </button>
+                </nav>
+
+                <!-- 右側狀態徽章 -->
+                <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-600 bg-sky-50 border border-sky-200/80 px-3 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-mint-500"></span>
+                    中立評估・不下結論
+                </div>
+            </div>
+
+            <!-- 手機版橫向滑動分頁列 -->
+            <div class="flex md:hidden items-center gap-2 pb-3 overflow-x-auto no-scrollbar">
+                <button type="button" data-nav="overview" onclick="switchView('overview')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">總覽探索</button>
+                <button type="button" data-nav="compare" onclick="switchView('compare')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">比較工具</button>
+                <button type="button" data-nav="finance" onclick="switchView('finance')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">財務試算</button>
+                <button type="button" data-nav="checklist" onclick="switchView('checklist')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">行動清單</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ================================================================= -->
+        <!-- 視圖 1：總覽探索 (Overview Dashboard) -->
+        <!-- ================================================================= -->
+        <section id="view-overview" class="view-panel active space-y-6">
+            <!-- Hero 儀表板橫幅 -->
+            <div class="bg-white rounded-2xl border border-sky-200/70 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl space-y-3">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-50 text-brand-600 text-xs font-semibold">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            大學生職涯決策輔助儀表板
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+                            大學生跨領域與本科系職涯評估指南
+                        </h1>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            專為「對目前主修沒興趣、正在權衡是否跨領域」的大學生設計。我們不替你決定該走哪條路，而是提供客觀的比較指標、財務試算與階段檢核工具，讓你自己掌握資訊。
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <button type="button" onclick="switchView('compare')" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+                            開啟比較工具
+                        </button>
+                        <button type="button" onclick="switchView('finance')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-sm font-semibold transition">
+                            試算生活預備金
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 關鍵數據小卡 (KPI Cards) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl border border-sky-200/70 p-5 shadow-sm hover:shadow-md transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">跨領域意向比例</div>
+                    <div class="text-3xl font-bold text-ink flex items-baseline gap-1">
+                        48.6<span class="text-lg text-brand-600">%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">近半數新鮮人有跨領域求職念頭</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-sky-200/70 p-5 shadow-sm hover:shadow-md transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">有準備尋職期</div>
+                    <div class="text-3xl font-bold text-mint-600 flex items-baseline gap-1">
+                        1–2<span class="text-sm font-medium text-slate-500">個月</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">相較無準備（3–6個月）大幅縮短</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-sky-200/70 p-5 shadow-sm hover:shadow-md transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">建議財務緩衝</div>
+                    <div class="text-3xl font-bold text-ink flex items-baseline gap-1">
+                        1<span class="text-sm font-medium text-slate-500">年預備金</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">降低轉職過渡期底薪與空窗壓力</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-sky-200/70 p-5 shadow-sm hover:shadow-md transition">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">我的行動準備度</div>
+                    <div class="text-3xl font-bold text-brand-600 flex items-baseline gap-1">
+                        <span id="overview-readiness">0</span><span class="text-lg">%</span>
+                    </div>
+                    <button type="button" onclick="switchView('checklist')" class="text-xs font-semibold text-brand-600 hover:underline mt-2 inline-block">前往勾選行動清單 →</button>
+                </div>
+            </div>
+
+            <!-- 你的目前階段篩選器 -->
+            <div class="bg-white rounded-2xl border border-sky-200/70 p-6 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sky-100 pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-ink">依你的目前階段篩選評估重點</h2>
+                        <p class="text-sm text-slate-500">切換不同年級，查看對應的客觀觀察指標與低成本測試方向。</p>
+                    </div>
+                    <!-- 階段切換 Tabs/Pills -->
+                    <div class="inline-flex bg-sky-100/80 p-1 rounded-xl gap-1 w-fit">
+                        <button type="button" data-stage="freshman" onclick="selectStage('freshman')" class="stage-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">大一／大二探索期</button>
+                        <button type="button" data-stage="junior" onclick="selectStage('junior')" class="stage-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">大三準備期</button>
+                        <button type="button" data-stage="senior" onclick="selectStage('senior')" class="stage-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">大四求職期</button>
+                    </div>
+                </div>
+
+                <!-- 動態階段內容卡片區 -->
+                <div id="stage-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 視圖 2：比較工具 (Interactive Comparison Tool) -->
+        <!-- ================================================================= -->
+        <section id="view-compare" class="view-panel space-y-6">
+            <div class="bg-white rounded-2xl border border-sky-200/70 p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-ink">互動式雙軌對照工具</h2>
+                        <p class="text-sm text-slate-500 mt-1">點選不同評估維度，客觀檢視三種路徑的數據差異。</p>
+                    </div>
+                    <!-- 維度切換標籤 -->
+                    <div class="inline-flex bg-sky-100/80 p-1 rounded-xl gap-1 overflow-x-auto no-scrollbar">
+                        <button type="button" data-dim="time" onclick="selectCompareDim('time')" class="dim-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition">時間成本</button>
+                        <button type="button" data-dim="salary" onclick="selectCompareDim('salary')" class="dim-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition">薪資壓力</button>
+                        <button type="button" data-dim="ai" onclick="selectCompareDim('ai')" class="dim-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition">AI 時代與 5 年發展</button>
+                    </div>
+                </div>
+
+                <!-- 動態對比面板 -->
+                <div id="compare-content" class="space-y-6">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+            </div>
+
+            <!-- 常見疑問手風琴卡片 (Accordion) -->
+            <div class="bg-white rounded-2xl border border-sky-200/70 p-6 shadow-sm space-y-3">
+                <h3 class="text-base font-bold text-ink mb-2">評估時的常見客觀問題</h3>
+                <div class="border border-sky-200/80 rounded-xl overflow-hidden bg-white">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-sm text-ink hover:bg-sky-50/70 transition">
+                        跨領域真的等於「完全從零開始」嗎？
+                        <svg class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        不是。職場上許多基礎能力屬於「可轉移技能」（例如溝通協調、專案管理、邏輯分析與數位工具應用）。如果在學期間能再搭配相關學分或實習，實際銜接的門檻會比想像中低。
+                    </div>
+                </div>
+                <div class="border border-sky-200/80 rounded-xl overflow-hidden bg-white">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full px-5 py-4 text-left flex items-center justify-between font-semibold text-sm text-ink hover:bg-sky-50/70 transition">
+                        為什麼有人說跨領域是「蹲低跳高」？
+                        <svg class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        轉職初期因為缺乏直接年資，往往需要接受起薪較低或從基層做起（蹲低）；但當原本科系訓練與新領域結合形成「雙重專長」後，在 5 年左右的長期發展中，往往能避開單一專業的升遷瓶頸，具備較高的不可替代性（跳高）。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 視圖 3：財務試算 (Financial Calculator) -->
+        <!-- ================================================================= -->
+        <section id="view-finance" class="view-panel space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 左側：參數調整面板 -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-sky-200/70 p-6 sm:p-8 shadow-sm space-y-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-ink">互動式生活預備金試算機</h2>
+                        <p class="text-sm text-slate-500 mt-1">拖動滑桿調整個人開銷與預計嘗試月數，即時評估轉職緩衝資金。</p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- 房租/住宿 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="f-rent" class="text-sm font-semibold text-slate-700">每月房租／住宿</label>
+                                <span id="f-rent-val" class="text-sm font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-md">NT$ 8,000</span>
+                            </div>
+                            <input type="range" id="f-rent" min="0" max="25000" step="500" value="8000" class="w-full">
+                        </div>
+
+                        <!-- 飲食與生活費 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="f-food" class="text-sm font-semibold text-slate-700">每月飲食與日用品</label>
+                                <span id="f-food-val" class="text-sm font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-md">NT$ 10,000</span>
+                            </div>
+                            <input type="range" id="f-food" min="3000" max="25000" step="500" value="10000" class="w-full">
+                        </div>
+
+                        <!-- 交通與雜支 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="f-misc" class="text-sm font-semibold text-slate-700">每月交通與雜支</label>
+                                <span id="f-misc-val" class="text-sm font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-md">NT$ 3,000</span>
+                            </div>
+                            <input type="range" id="f-misc" min="500" max="15000" step="500" value="3000" class="w-full">
+                        </div>
+
+                        <hr class="border-slate-100">
+
+                        <!-- 預計轉職嘗試月數 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="f-months" class="text-sm font-semibold text-slate-700">預計轉職嘗試／緩衝月數</label>
+                                <span id="f-months-val" class="text-sm font-bold text-mint-600 bg-mint-50 px-2.5 py-0.5 rounded-md">6 個月</span>
+                            </div>
+                            <input type="range" id="f-months" min="1" max="18" step="1" value="6" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
+                                <span>1 個月（極緊繃）</span>
+                                <span>6 個月（常見嘗試期）</span>
+                                <span>12 個月（建議安全期）</span>
+                                <span>18 個月</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：即時計算儀表板 -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white text-ink border border-sky-200/70 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">試算結果總覽</span>
+                            <span id="safety-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">基本緩衝</span>
+                        </div>
+
+                        <div>
+                            <div class="text-sm text-slate-500 mb-1">建議準備的生活預備金總額</div>
+                            <div id="f-total" class="text-4xl font-bold tracking-tight text-brand-700">NT$ 126,000</div>
+                            <div class="text-xs text-slate-500 mt-2">
+                                每月平均開銷：<span id="f-monthly" class="text-ink font-semibold">NT$ 21,000</span>
+                            </div>
+                        </div>
+
+                        <!-- 支出結構分段進度條 -->
+                        <div class="space-y-2.5 pt-2 border-t border-sky-100">
+                            <div class="text-xs font-semibold text-slate-600">支出結構佔比</div>
+                            <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-sky-100">
+                                <div id="bar-rent" class="bg-brand-500 h-full transition-all duration-300" style="width: 38%"></div>
+                                <div id="bar-food" class="bg-mint-500 h-full transition-all duration-300" style="width: 48%"></div>
+                                <div id="bar-misc" class="bg-amber-400 h-full transition-all duration-300" style="width: 14%"></div>
+                            </div>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 pt-1">
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-500"></span>房租 <strong id="pct-rent">38%</strong></span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-mint-500"></span>飲食 <strong id="pct-food">48%</strong></span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>雜支 <strong id="pct-misc">14%</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- 安全緩衝評估說明 -->
+                        <div id="safety-desc" class="text-xs text-slate-600 bg-sky-50/80 border border-sky-200/70 rounded-xl p-4 leading-relaxed">
+                            目前的設定約為 6 個月的轉職嘗試期。若想進一步降低初期可能面臨低起薪或空窗期的焦慮，可拉長試算至 12 個月觀察差異。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 視圖 4：行動清單 (Interactive Checklist) -->
+        <!-- ================================================================= -->
+        <section id="view-checklist" class="view-panel space-y-6">
+            <div class="bg-white rounded-2xl border border-sky-200/70 p-6 sm:p-8 shadow-sm space-y-6">
+                <!-- 標題與進度條 -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-ink">行動清單與準備度檢核</h2>
+                        <p class="text-sm text-slate-500 mt-1">勾選已完成的項目，或新增自己的測試計畫（資料會自動保存在你的瀏覽器中）。</p>
+                    </div>
+                    <div class="w-full md:w-64 shrink-0 space-y-1.5">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span class="text-slate-600">目前準備度</span>
+                            <span class="text-brand-600"><span id="cl-pct">0</span>% (<span id="cl-done">0</span>/<span id="cl-total">0</span>)</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div id="cl-bar" class="bg-mint-500 h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 分類篩選標籤 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-cat="all" onclick="filterChecklist('all')" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">全部項目</button>
+                        <button type="button" data-cat="study" onclick="filterChecklist('study')" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">學業測試</button>
+                        <button type="button" data-cat="intern" onclick="filterChecklist('intern')" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">實習經驗</button>
+                        <button type="button" data-cat="skill" onclick="filterChecklist('skill')" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">技能盤點</button>
+                    </div>
+                </div>
+
+                <!-- 新增自訂待辦表單 -->
+                <form onsubmit="addCustomTask(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="new-task-input" placeholder="輸入你想增加的自訂待辦事項..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <select id="new-task-cat" class="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="study">學業測試</option>
+                        <option value="intern">實習經驗</option>
+                        <option value="skill">技能盤點</option>
+                    </select>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition shrink-0">
+                        ＋ 新增項目
+                    </button>
+                </form>
+
+                <!-- 項目列表 -->
+                <div id="checklist-items" class="space-y-2.5">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 簡潔頁尾 -->
+    <footer class="bg-white border-t border-sky-200/80 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>大學生跨領域與本科系職涯評估指南 ｜ 客觀資訊整理平台</div>
+            <div>本工具僅供自我評估參考，不代替個人做出職涯決定。</div>
+        </div>
+    </footer>
+
+    <!-- 核心互動腳本 -->
+    <script>
+        // =========================
+        // 1. SPA 視圖切換邏輯
+        // =========================
+        function switchView(viewId) {
+            document.querySelectorAll('.view-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === viewId) {
+                    btn.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'hover:text-ink');
+                } else {
+                    btn.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:text-ink');
+                }
+            });
+
+            // 回到頂部提升 App 切換體感
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================
+        // 2. 首頁「目前階段」篩選器
+        // =========================
+        const stageData = {
+            freshman: [
+                { tag: '學業試水溫', title: '善用通識與選修課探索', desc: '先用一學期修習感興趣領域的入門課程，確認自己喜歡的是「學習過程」還是「單純想像」。' },
+                { tag: '降低成本', title: '評估輔系／雙主修或學程', desc: '大一、大二是學分彈性最大的時期，提早規劃跨領域學程可以避免大四才臨時抱佛腳。' },
+                { tag: '人脈觀察', title: '參與跨系社團或工作坊', desc: '透過社團專案接觸不同科系背景的同學，累積溝通協調等跨領域通用技能。' }
+            ],
+            junior: [
+                { tag: '實務驗證', title: '尋找相關領域實習或工讀', desc: '實際進入該產業觀察日常工作內容，驗證興趣是否能承受職場中的真實壓力與重複性。' },
+                { tag: '作品集累積', title: '開始建立可展示的成果', desc: '跨領域求職時，專案紀錄或作品往往比單純的成績單更能說明你的即戰力。' },
+                { tag: '財務規劃', title: '提前試算轉職預備金', desc: '利用「財務試算」分頁評估畢業後的生活開銷，趁大三開始保留部分打工或儲蓄緩衝。' }
+            ],
+            senior: [
+                { tag: '時間評估', title: '設定明確的嘗試停損期', desc: '無準備直接跨領域通常需 3–6 個月尋職期，建議先設定一個自己能接受的嘗試時間上限。' },
+                { tag: '技能盤點', title: '整理可轉移的通用能力', desc: '在履歷上將原本科系的專長轉化為專案管理、邏輯分析或數位工具能力，減少從零開始的感覺。' },
+                { tag: '雙軌比較', title: '比較短期穩定與長期潛力', desc: '客觀權衡「先做本科系累積穩定收入」與「直接投入興趣承受短期底薪」哪一種更符合自身風險承受度。' }
+            ]
+        };
+
+        function selectStage(stage) {
+            document.querySelectorAll('.stage-btn').forEach(btn => {
+                if (btn.dataset.stage === stage) {
+                    btn.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'hover:text-ink');
+                } else {
+                    btn.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:text-ink');
+                }
+            });
+
+            const container = document.getElementById('stage-cards-container');
+            container.innerHTML = stageData[stage].map(item => `
+                <div class="bg-white border border-sky-200/80 rounded-xl p-5 shadow-sm hover:border-brand-500/60 transition">
+                    <span class="inline-block text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded mb-2.5">${item.tag}</span>
+                    <h3 class="font-bold text-ink text-sm sm:text-base mb-1.5">${item.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // =========================
+        // 3. 比較工具 (Interactive Compare)
+        // =========================
+        const compareData = {
+            time: {
+                title: '求職過渡期與時間成本比較',
+                subtitle: '比較不同準備程度下，從開始投遞履歷到獲得錄取的平均時間。',
+                bars: [
+                    { label: '無準備直接跨領域', valueText: '平均 3–6 個月', pct: 100, color: 'bg-amber-500', note: '畢業後才補齊技能、摸索產業規則與製作作品集。' },
+                    { label: '在學有準備跨領域（修課／實習）', valueText: '縮短至 1–2 個月', pct: 38, color: 'bg-mint-500', note: '已具備基礎學分與相關經驗，可大幅壓縮求職空窗。' },
+                    { label: '本科系直接就業', valueText: '1 個月內', pct: 18, color: 'bg-brand-600', note: '直接銜接科系對口初階職缺，轉換成本最低。' }
+                ]
+            },
+            salary: {
+                title: '初入職薪資結構與生活壓力比較',
+                subtitle: '比較不同路徑在剛進入職場前 1 年的財務穩定度。',
+                bars: [
+                    { label: '無準備直接跨領域', valueText: '起薪較低／常為底薪', pct: 55, color: 'bg-amber-500', note: '缺乏直接經驗，建議至少備妥 1 年生活預備金以防焦慮。' },
+                    { label: '在學有準備跨領域', valueText: '接近市場初階水準', pct: 75, color: 'bg-mint-500', note: '有實習或作品佐證，較有機會談到合理起薪。' },
+                    { label: '本科系直接就業', valueText: '符合市場平均標準', pct: 90, color: 'bg-brand-600', note: '財務穩定度最高，短期生活壓力顯著較小。' }
+                ]
+            },
+            ai: {
+                title: 'AI 時代抗替代性與 5 年發展潛力',
+                subtitle: '觀察工作 5 年後的薪資成長空間與跨界整合優勢。',
+                bars: [
+                    { label: '無準備直接跨領域（後期整合）', valueText: 'AI 替代風險較低', pct: 80, color: 'bg-amber-500', note: '撐過初期適應期後，雙重背景能提升職涯韌性。' },
+                    { label: '在學有準備跨領域', valueText: '高薪比例較高（蹲低跳高）', pct: 92, color: 'bg-mint-500', note: '同時具備本科系思維與新領域技能，解決複雜問題能力強。' },
+                    { label: '本科系就業（單一框架）', valueText: '平穩但易遇升遷瓶頸', pct: 65, color: 'bg-brand-600', note: '若工作內容高度重複，面對 AI 工具需持續進修升級。' }
+                ]
+            }
+        };
+
+        function selectCompareDim(dim) {
+            document.querySelectorAll('.dim-btn').forEach(btn => {
+                if (btn.dataset.dim === dim) {
+                    btn.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'hover:text-ink');
+                } else {
+                    btn.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:text-ink');
+                }
+            });
+
+            const data = compareData[dim];
+            document.getElementById('compare-content').innerHTML = `
+                <div class="border-b border-slate-100 pb-4">
+                    <h3 class="text-lg font-bold text-ink">${data.title}</h3>
+                    <p class="text-sm text-slate-500 mt-0.5">${data.subtitle}</p>
+                </div>
+                <div class="space-y-5">
+                    ${data.bars.map(bar => `
+                        <div class="bg-white border border-sky-200/80 rounded-xl p-4 sm:p-5 space-y-2.5 shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <span class="font-bold text-ink text-sm sm:text-base">${bar.label}</span>
+                                <span class="text-xs sm:text-sm font-semibold text-ink bg-white border border-slate-200 px-3 py-0.5 rounded-full w-fit">${bar.valueText}</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-slate-200/80 rounded-full overflow-hidden">
+                                <div class="${bar.color} h-full rounded-full transition-all duration-500" style="width: ${bar.pct}%"></div>
+                            </div>
+                            <p class="text-xs text-slate-600">${bar.note}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('svg');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // =========================
+        // 4. 財務試算機 (Finance Calc)
+        // =========================
+        const fmt = n => 'NT$ ' + Number(n).toLocaleString('zh-TW');
+
+        function updateFinance() {
+            const rent = Number(document.getElementById('f-rent').value);
+            const food = Number(document.getElementById('f-food').value);
+            const misc = Number(document.getElementById('f-misc').value);
+            const months = Number(document.getElementById('f-months').value);
+
+            document.getElementById('f-rent-val').textContent = fmt(rent);
+            document.getElementById('f-food-val').textContent = fmt(food);
+            document.getElementById('f-misc-val').textContent = fmt(misc);
+            document.getElementById('f-months-val').textContent = `${months} 個月`;
+
+            const monthly = rent + food + misc;
+            const total = monthly * months;
+
+            document.getElementById('f-monthly').textContent = fmt(monthly);
+            document.getElementById('f-total').textContent = fmt(total);
+
+            // 支出佔比
+            const pRent = monthly ? Math.round((rent / monthly) * 100) : 0;
+            const pFood = monthly ? Math.round((food / monthly) * 100) : 0;
+            const pMisc = monthly ? Math.max(0, 100 - pRent - pFood) : 0;
+
+            document.getElementById('bar-rent').style.width = `${pRent}%`;
+            document.getElementById('bar-food').style.width = `${pFood}%`;
+            document.getElementById('bar-misc').style.width = `${pMisc}%`;
+            document.getElementById('pct-rent').textContent = `${pRent}%`;
+            document.getElementById('pct-food').textContent = `${pFood}%`;
+            document.getElementById('pct-misc').textContent = `${pMisc}%`;
+
+            // 安全緩衝評估
+            const badge = document.getElementById('safety-badge');
+            const desc = document.getElementById('safety-desc');
+            if (months < 4) {
+                badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+                badge.textContent = '緩衝偏低';
+                desc.textContent = `目前的緩衝僅有 ${months} 個月。若未在學期間先做好準備，無準備跨領域平均可能需要 3–6 個月求職期，容易產生經濟壓力。`;
+            } else if (months < 10) {
+                badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+                badge.textContent = '基本緩衝';
+                desc.textContent = `目前的設定約為 ${months} 個月的轉職嘗試期。若想進一步降低初期可能面臨低起薪或空窗期的焦慮，可拉長試算至 12 個月觀察差異。`;
+            } else {
+                badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-mint-50 text-mint-700 border border-mint-200';
+                badge.textContent = '安全充裕';
+                desc.textContent = `具備 ${months} 個月以上的生活預備金，屬於相當健康的財務防禦力，能讓你有餘裕挑選適合的機會而不必倉促決定。`;
+            }
+        }
+
+        ['f-rent', 'f-food', 'f-misc', 'f-months'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateFinance);
+        });
+
+        // =========================
+        // 5. 行動清單 (Checklist + LocalStorage)
+        // =========================
+        const STORAGE_KEY = 'career_guide_tasks_v1';
+        const defaultTasks = [
+            { id: 1, cat: 'study', text: '利用雙主修、輔系或跨領域學程修課測試興趣', done: false },
+            { id: 2, cat: 'study', text: '盤點目前科系必修學分，評估能撥出多少時間跨修', done: false },
+            { id: 3, cat: 'intern', text: '尋找目標領域的校外實習或兼職，低成本體驗真實工作', done: false },
+            { id: 4, cat: 'intern', text: '整理並建立 1–2 件可展示的專題或作品集', done: false },
+            { id: 5, cat: 'skill', text: '盤點自己的可轉移通用技能（溝通、專案管理、數位工具）', done: false },
+            { id: 6, cat: 'skill', text: '確認財務停損點與至少 6–12 個月的轉職預備金目標', done: false }
+        ];
+
+        const catLabels = {
+            study: '學業測試',
+            intern: '實習經驗',
+            skill: '技能盤點'
+        };
+
+        let tasks = [];
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            tasks = saved ? JSON.parse(saved) : defaultTasks;
+        } catch (e) {
+            tasks = defaultTasks;
+        }
+        let currentCat = 'all';
+
+        function saveTasks() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+            } catch (e) {}
+        }
+
+        function filterChecklist(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('bg-brand-600', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+                }
+            });
+            renderChecklist();
+        }
+
+        function toggleTask(id) {
+            const t = tasks.find(item => item.id === id);
+            if (t) {
+                t.done = !t.done;
+                saveTasks();
+                renderChecklist();
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(item => item.id !== id);
+            saveTasks();
+            renderChecklist();
+        }
+
+        function addCustomTask(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-task-input');
+            const cat = document.getElementById('new-task-cat').value;
+            const text = input.value.trim();
+            if (!text) return;
+
+            tasks.unshift({
+                id: Date.now(),
+                cat,
+                text,
+                done: false
+            });
+            input.value = '';
+            saveTasks();
+            renderChecklist();
+        }
+
+        function renderChecklist() {
+            const total = tasks.length;
+            const done = tasks.filter(t => t.done).length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('cl-total').textContent = total;
+            document.getElementById('cl-done').textContent = done;
+            document.getElementById('cl-pct').textContent = pct;
+            document.getElementById('cl-bar').style.width = `${pct}%`;
+            document.getElementById('overview-readiness').textContent = pct;
+
+            const filtered = currentCat === 'all' ? tasks : tasks.filter(t => t.cat === currentCat);
+            const container = document.getElementById('checklist-items');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-sm text-slate-400 border border-dashed border-slate-200 rounded-xl">此分類目前沒有項目，你可以直接在上方新增。</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(t => `
+                <div class="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border transition ${t.done ? 'bg-mint-50/60 border-mint-200' : 'bg-white border-slate-200 hover:border-brand-300'}">
+                    <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="w-4.5 h-4.5 rounded border-slate-300 text-mint-600 focus:ring-mint-500 cursor-pointer">
+                        <span class="text-sm sm:text-base ${t.done ? 'line-through text-slate-400' : 'text-ink font-medium'}">${t.text}</span>
+                    </label>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 hidden sm:inline-block">${catLabels[t.cat] || '一般'}</span>
+                        <button type="button" onclick="deleteTask(${t.id})" title="刪除項目" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 初始化頁面狀態
+        switchView('overview');
+        selectStage('freshman');
+        selectCompareDim('time');
+        updateFinance();
+        filterChecklist('all');
+    </script>
+</body>
+</html>
